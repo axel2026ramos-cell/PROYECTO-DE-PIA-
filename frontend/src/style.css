@@ -3282,3 +3282,186 @@ th {
     min-height: 340px;
   }
 }
+
+/* =====================================================
+   BANCO 3D V20.4: limitar tamaño para que no desborde
+===================================================== */
+
+.machine-3d-panel {
+  margin-top: 18px;
+  padding: 19px;
+}
+
+.machine-3d-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.machine-3d-live {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid #23354d;
+  border-radius: 12px;
+  background: rgba(14, 28, 47, 0.88);
+  font-size: 12px;
+}
+
+.machine-3d-live span:first-child {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+}
+
+.machine-3d-live small {
+  display: block;
+  color: #8394aa;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.machine-3d-live strong {
+  display: block;
+  font-size: 13px;
+}
+
+.machine-3d-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.8fr);
+  gap: 16px;
+}
+
+.machine-3d-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  max-height: 540px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #1d3853;
+  border-radius: 16px;
+  background: #071524;
+}
+
+.machine-3d-viewport canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute;
+  inset: 0;
+}
+
+.machine-3d-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(7, 21, 36, 0.75);
+  color: #b3c9df;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.machine-3d-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.machine-3d-model,
+.machine-3d-parts,
+.machine-3d-reading {
+  padding: 13px;
+  border: 1px solid #23354d;
+  border-radius: 12px;
+  background: rgba(14, 28, 47, 0.75);
+}
+
+.machine-3d-model small,
+.machine-3d-reading small {
+  display: block;
+  margin-bottom: 4px;
+  color: #8394aa;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.machine-3d-model strong,
+.machine-3d-reading strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.machine-3d-model p {
+  margin: 4px 0 0;
+  color: #8da4ba;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.machine-3d-parts {
+  display: grid;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.machine-3d-parts > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.part-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.part-dot.cyan { background: #38bdf8; }
+.part-dot.amber { background: #fbbf24; }
+.part-dot.blue { background: #2563eb; }
+.part-dot.green { background: #34d399; }
+
+:where(:root:not([data-theme="dark"])) .machine-3d-live,
+:where(:root:not([data-theme="dark"])) .machine-3d-model,
+:where(:root:not([data-theme="dark"])) .machine-3d-parts,
+:where(:root:not([data-theme="dark"])) .machine-3d-reading {
+  color: #172033;
+  border-color: #c8d5e3;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(29, 55, 83, 0.08);
+}
+
+:where(:root:not([data-theme="dark"])) .machine-3d-live small,
+:where(:root:not([data-theme="dark"])) .machine-3d-model small,
+:where(:root:not([data-theme="dark"])) .machine-3d-model p,
+:where(:root:not([data-theme="dark"])) .machine-3d-reading small {
+  color: #52677d;
+}
+
+@media (max-width: 1000px) {
+  .machine-3d-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .machine-3d-viewport {
+    min-height: 340px;
+    aspect-ratio: 16 / 11;
+  }
+}
