@@ -8,9 +8,11 @@ const IOU_THRESHOLD = 0.45
 const MAX_DETECTIONS = 300
 
 const DEFECT_RULES = {
-  D04: { failure_code: 'F09', action: 'Segregar la prenda y revisar el disparador del elástico' },
+  D01: { failure_code: 'F01', action: 'Detener la máquina, segregar la prenda y revisar o cambiar la aguja' },
+  D03: { failure_code: 'F03', action: 'Segregar la prenda y revisar la alimentación y posible rotura de hilo' },
+  D04: { failure_code: 'F09', action: 'Segregar la prenda y revisar el disparador y la tensión del elástico' },
   D06: { failure_code: 'F12', action: 'Segregar la prenda y revisar los puntos de lubricación' },
-  D09: { failure_code: 'F07', action: 'Segregar la prenda y verificar la tensión del hilo' }
+  D09: { failure_code: 'F07', action: 'Segregar la prenda y verificar la tensión y alimentación del hilo' }
 }
 const DEFAULT_RULE = {
   failure_code: 'Sin asociación',

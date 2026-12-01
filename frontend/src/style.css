@@ -3166,3 +3166,10 @@ th {
 .autonomous-status-row strong {
   flex: none;
 }
+
+.demo-queue-button {
+  width: 100%;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 800;
+}

@@ -1,1 +1,1 @@
-{"imgsz": 640, "names": {"0": "D04_defecto_elastico", "1": "D06_mancha_aceite", "2": "D09_tejido_incorrecto_parcial"}}
+{"imgsz": 640, "names": {"0": "D01_raya_vertical", "1": "D03_vacio_falta_tejido", "2": "D04_defecto_elastico", "3": "D06_mancha_aceite", "4": "D09_tejido_incorrecto_parcial"}}

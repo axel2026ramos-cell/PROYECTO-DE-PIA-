@@ -4,7 +4,8 @@
 
 Sistema integrado para la inspección de medias Dicapri:
 
-- **Inspección visual (YOLOv8n):** detecta los defectos D04 (elástico), D06 (mancha de aceite) y D09 (tejido incorrecto parcial) en una fotografía.
+- **Inspección visual (YOLOv8n Dicapri V2):** detecta los defectos D01 (raya vertical), D03 (vacío o falta de tejido), D04 (elástico), D06 (mancha de aceite) y D09 (tejido incorrecto parcial) en una fotografía.
+- **Imágenes de demostración:** 30 fotografías (conformes y de cada defecto) que se cargan con un botón y que el modo autónomo recorre una por ciclo.
 - **Predicción de riesgo (Random Forest):** estima el riesgo operacional (bajo / medio / alto) de cada máquina para el siguiente mes.
 - **Módulo de decisión:** combina la visión, el riesgo histórico y la criticidad AMEF en una acción recomendada.
 - **Gemelo digital:** simulación de la línea, KPIs, Pareto de defectos y exportación CSV.
@@ -26,9 +27,11 @@ PROYECTO-DE-PIA-/
 │   ├── src/localApi.js   YOLOv8n + riesgo ejecutados en el navegador
 │   └── public/           Datos JSON y modelo ONNX
 ├── backend/              Python: entrenamiento, API FastAPI y exportación
-│   ├── app/api.py        API original (/health, /predict, /risk/{maquina})
-│   ├── tools/exportar_web.py  Regenera el ONNX y el riesgo precalculado
-│   ├── runs/.../best.pt  Pesos YOLOv8n entrenados
+│   ├── app/api.py        API V2 (/health, /predict, /risk/{maquina}, /demo/images)
+│   ├── tools/exportar_web.py  Regenera el ONNX, el riesgo precalculado y las imágenes de demostración
+│   ├── models/yolov8n_dicapri_v2.pt  Pesos YOLOv8n V2 (los que usa la página)
+│   ├── causal_demo_images/   Imágenes de demostración por clase
+│   ├── runs/.../best.pt  Pesos del entrenamiento preliminar (V1)
 │   ├── models/ data/     Random Forest, dataset de riesgo y catálogo AMEF
 │   └── dataset/ scripts/ Imágenes, etiquetas, entrenar.py y predecir.py
 └── .github/workflows/pages.yml
@@ -54,7 +57,8 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python scripts\entrenar.py                # nuevo best.pt
-python tools\exportar_web.py              # actualiza ONNX y riesgo en frontend/public
+# copiar el best.pt nuevo a models\yolov8n_dicapri_v2.pt
+python tools\exportar_web.py              # actualiza ONNX, riesgo e imágenes en frontend/public
 ```
 
 Luego hacer `commit` y `push`; la página se actualiza sola.

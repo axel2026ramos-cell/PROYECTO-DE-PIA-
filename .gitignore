@@ -5,3 +5,4 @@ node_modules/
 dist/
 *.cache
 backend/predicciones/
+backend/data/inspection_history.jsonl

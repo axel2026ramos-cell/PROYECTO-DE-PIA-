@@ -1,65 +1,70 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
 from io import BytesIO
 import json
 from pathlib import Path
+from threading import Lock
 
 import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from PIL import Image, UnidentifiedImageError
 from ultralytics import YOLO
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = (
-    PROJECT_ROOT
-    / "runs"
-    / "dicapri_yolov8n_preliminar"
-    / "weights"
-    / "best.pt"
-)
-RISK_MODEL_PATH = PROJECT_ROOT / "models" / "random_forest_riesgo.joblib"
-RISK_DATA_PATH = PROJECT_ROOT / "data" / "dataset_riesgo_mensual.csv"
-AMEF_PATH = PROJECT_ROOT / "data" / "fallas_amef.json"
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = BACKEND_ROOT / "models" / "yolov8n_dicapri_v2.pt"
+RISK_MODEL_PATH = BACKEND_ROOT / "models" / "random_forest_riesgo.joblib"
+RISK_DATA_PATH = BACKEND_ROOT / "data" / "dataset_riesgo_mensual.csv"
+AMEF_PATH = BACKEND_ROOT / "data" / "fallas_amef.json"
+DEMO_IMAGES_PATH = BACKEND_ROOT / "causal_demo_images"
+INSPECTION_LOG_PATH = BACKEND_ROOT / "data" / "inspection_history.jsonl"
+LOG_LOCK = Lock()
 
-if not MODEL_PATH.exists():
-    raise FileNotFoundError(
-        f"No se encontró el modelo en: {MODEL_PATH}"
-    )
+for required_path in (MODEL_PATH, RISK_MODEL_PATH, RISK_DATA_PATH, AMEF_PATH):
+    if not required_path.exists():
+        raise FileNotFoundError(f"No se encontró el recurso requerido: {required_path}")
 
 model = YOLO(str(MODEL_PATH))
-
-for required_path in (RISK_MODEL_PATH, RISK_DATA_PATH, AMEF_PATH):
-    if not required_path.exists():
-        raise FileNotFoundError(f"No se encontró el recurso de riesgo: {required_path}")
-
 risk_model = joblib.load(RISK_MODEL_PATH)
 risk_data = pd.read_csv(RISK_DATA_PATH)
 with AMEF_PATH.open("r", encoding="utf-8") as file:
-    amef_catalog = {
-        item["ID_Falla"]: item for item in json.load(file)
-    }
+    amef_catalog = {item["ID_Falla"]: item for item in json.load(file)}
 
 app = FastAPI(
     title="API inteligente Dicapri — YOLOv8n y Random Forest",
-    version="0.2.0",
-    description="Inspección visual y predicción preliminar de riesgo operacional.",
+    version="0.3.0",
+    description="Inspección visual, riesgo operacional y cola autónoma de demostración.",
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[],
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
+    allow_origin_regex=(
+        r"https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|"
+        r"192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?"
+    ),
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
 DEFECT_RULES = {
+    "D01": {
+        "failure_code": "F01",
+        "action": "Detener la máquina, segregar la prenda y revisar o cambiar la aguja",
+    },
+    "D03": {
+        "failure_code": "F03",
+        "action": "Segregar la prenda y revisar la alimentación y posible rotura de hilo",
+    },
     "D04": {
         "failure_code": "F09",
-        "action": "Segregar la prenda y revisar el disparador del elástico",
+        "action": "Segregar la prenda y revisar el disparador y la tensión del elástico",
     },
     "D06": {
         "failure_code": "F12",
@@ -67,9 +72,31 @@ DEFECT_RULES = {
     },
     "D09": {
         "failure_code": "F07",
-        "action": "Segregar la prenda y verificar la tensión del hilo",
+        "action": "Segregar la prenda y verificar la tensión y alimentación del hilo",
     },
 }
+
+RISK_ACTIONS = {
+    "bajo": "Mantener operación y supervisión periódica",
+    "medio": "Programar inspección preventiva y revisar la falla predominante",
+    "alto": "Priorizar mantenimiento preventivo antes del siguiente periodo operativo",
+}
+
+
+def append_inspection(record: dict) -> None:
+    INSPECTION_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with LOG_LOCK, INSPECTION_LOG_PATH.open("a", encoding="utf-8") as file:
+        file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "API inteligente Dicapri",
+        "version": app.version,
+        "documentation": "/docs",
+        "health": "/health",
+    }
 
 
 @app.get("/health")
@@ -77,19 +104,42 @@ def health():
     return {
         "status": "ok",
         "model_loaded": True,
-        "model": "YOLOv8n preliminar Dicapri",
+        "model": "YOLOv8n Dicapri V2 — línea base preliminar",
         "classes": list(model.names.values()),
         "risk_model_loaded": True,
-        "risk_model": "Random Forest preliminar Dicapri",
+        "risk_model": "Random Forest seleccionado frente a XGBoost — versión comparativa",
         "risk_classes": [str(item) for item in risk_model.classes_],
+        "automatic_queue_size": len(list_demo_images()),
     }
 
 
-RISK_ACTIONS = {
-    "bajo": "Mantener operación y supervisión periódica",
-    "medio": "Programar inspección preventiva y revisar la falla predominante",
-    "alto": "Priorizar mantenimiento preventivo antes del siguiente periodo operativo",
-}
+@app.get("/demo/images")
+def list_demo_images():
+    extensions = {".jpg", ".jpeg", ".png"}
+    files = sorted(
+        path for path in DEMO_IMAGES_PATH.rglob("*")
+        if path.is_file() and path.suffix.lower() in extensions
+    )
+    return [
+        {
+            "filename": path.name,
+            "class_code": path.parent.name,
+            "url": f"/demo/image/{path.relative_to(DEMO_IMAGES_PATH).as_posix()}",
+        }
+        for path in files
+    ]
+
+
+@app.get("/demo/image/{filename:path}")
+def get_demo_image(filename: str):
+    candidate = (DEMO_IMAGES_PATH / filename).resolve()
+    try:
+        candidate.relative_to(DEMO_IMAGES_PATH.resolve())
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail="Imagen de demostración no encontrada") from error
+    if not candidate.is_file():
+        raise HTTPException(status_code=404, detail="Imagen de demostración no encontrada")
+    return FileResponse(candidate)
 
 
 @app.get("/risk/{machine_id}")
@@ -113,12 +163,11 @@ def predict_machine_risk(machine_id: str):
         for label, value in zip(risk_model.classes_, probabilities_array)
     }
     confidence = max(probabilities.values())
-
     failure_code = str(row.iloc[0]["ID_Falla_principal"])
     amef = amef_catalog.get(failure_code, {})
 
     return {
-        "model": "Random Forest",
+        "model": "Random Forest — seleccionado frente a XGBoost",
         "scope": "Riesgo histórico mensual del siguiente periodo",
         "machine_id": machine_id,
         "source_month": str(row.iloc[0]["Mes"]),
@@ -146,10 +195,7 @@ async def predict(
     conf: float = Query(0.50, ge=0.10, le=0.90),
 ):
     if file.content_type not in {"image/jpeg", "image/png"}:
-        raise HTTPException(
-            status_code=415,
-            detail="Solo se admiten imágenes JPEG o PNG.",
-        )
+        raise HTTPException(status_code=415, detail="Solo se admiten imágenes JPEG o PNG.")
 
     try:
         image_bytes = await file.read()
@@ -161,9 +207,8 @@ async def predict(
         ) from error
 
     # Ultralytics interpreta los arreglos numpy como BGR (convención de OpenCV).
-    image_array = np.asarray(image)[:, :, ::-1]
     result = model.predict(
-        source=image_array,
+        source=np.asarray(image)[:, :, ::-1],
         conf=conf,
         iou=0.45,
         verbose=False,
@@ -171,15 +216,12 @@ async def predict(
 
     detections = []
     actions = []
-
     for box in result.boxes:
         class_id = int(box.cls.item())
         class_name = model.names[class_id]
         class_code = class_name.split("_", 1)[0]
         confidence = float(box.conf.item())
-        coordinates = [
-            round(value, 2) for value in box.xyxy[0].tolist()
-        ]
+        coordinates = [round(value, 2) for value in box.xyxy[0].tolist()]
         rule = DEFECT_RULES.get(
             class_code,
             {
@@ -187,7 +229,6 @@ async def predict(
                 "action": "Segregar la prenda y realizar inspección manual",
             },
         )
-
         detections.append(
             {
                 "class_id": class_id,
@@ -207,8 +248,7 @@ async def predict(
         if unique_actions
         else "Autorizar el pase de la prenda al área de remallado"
     )
-
-    return {
+    response = {
         "filename": file.filename,
         "image_width": image.width,
         "image_height": image.height,
@@ -217,3 +257,10 @@ async def predict(
         "recommended_action": recommended_action,
         "detections": detections,
     }
+    append_inspection(
+        {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            **response,
+        }
+    )
+    return response

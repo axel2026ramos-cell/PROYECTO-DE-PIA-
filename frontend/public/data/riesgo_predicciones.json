@@ -2,33 +2,36 @@
  "health": {
   "status": "ok",
   "model_loaded": true,
-  "model": "YOLOv8n preliminar Dicapri",
+  "model": "YOLOv8n Dicapri V2 — línea base preliminar",
   "classes": [
+   "D01_raya_vertical",
+   "D03_vacio_falta_tejido",
    "D04_defecto_elastico",
    "D06_mancha_aceite",
    "D09_tejido_incorrecto_parcial"
   ],
   "risk_model_loaded": true,
-  "risk_model": "Random Forest preliminar Dicapri",
+  "risk_model": "Random Forest seleccionado frente a XGBoost — versión comparativa",
   "risk_classes": [
    "alto",
    "bajo",
    "medio"
-  ]
+  ],
+  "automatic_queue_size": 30
  },
  "risk": {
   "M01": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M01",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "bajo",
-   "confidence": 0.6283,
+   "confidence": 0.6241,
    "probabilities": {
-    "alto": 0.0482,
-    "bajo": 0.6283,
-    "medio": 0.3234
+    "alto": 0.0534,
+    "bajo": 0.6241,
+    "medio": 0.3225
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -43,17 +46,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M02": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M02",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.5054,
+   "confidence": 0.494,
    "probabilities": {
-    "alto": 0.0821,
-    "bajo": 0.4126,
-    "medio": 0.5054
+    "alto": 0.0874,
+    "bajo": 0.4186,
+    "medio": 0.494
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -68,17 +71,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M03": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M03",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.4713,
+   "confidence": 0.4719,
    "probabilities": {
-    "alto": 0.1411,
-    "bajo": 0.3876,
-    "medio": 0.4713
+    "alto": 0.143,
+    "bajo": 0.3851,
+    "medio": 0.4719
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -93,22 +96,22 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M04": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M04",
    "source_month": "2025-11",
    "target_month": "2025-12",
-   "predicted_risk": "medio",
-   "confidence": 0.416,
+   "predicted_risk": "alto",
+   "confidence": 0.4263,
    "probabilities": {
-    "alto": 0.4108,
-    "bajo": 0.1733,
-    "medio": 0.416
+    "alto": 0.4263,
+    "bajo": 0.1673,
+    "medio": 0.4064
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
    "npr": 126,
-   "recommended_action": "Programar inspección preventiva y revisar la falla predominante",
+   "recommended_action": "Priorizar mantenimiento preventivo antes del siguiente periodo operativo",
    "input_summary": {
     "total_events": 98,
     "unplanned_downtime_min": 248.81,
@@ -118,17 +121,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M05": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M05",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.5951,
+   "confidence": 0.5837,
    "probabilities": {
-    "alto": 0.2406,
-    "bajo": 0.1643,
-    "medio": 0.5951
+    "alto": 0.2539,
+    "bajo": 0.1624,
+    "medio": 0.5837
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -143,17 +146,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M06": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M06",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.4838,
+   "confidence": 0.491,
    "probabilities": {
-    "alto": 0.3051,
-    "bajo": 0.2111,
-    "medio": 0.4838
+    "alto": 0.3047,
+    "bajo": 0.2043,
+    "medio": 0.491
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -168,17 +171,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M07": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M07",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "bajo",
-   "confidence": 0.5511,
+   "confidence": 0.5533,
    "probabilities": {
-    "alto": 0.1152,
-    "bajo": 0.5511,
-    "medio": 0.3338
+    "alto": 0.1109,
+    "bajo": 0.5533,
+    "medio": 0.3357
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -193,17 +196,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M08": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M08",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "alto",
-   "confidence": 0.4289,
+   "confidence": 0.4185,
    "probabilities": {
-    "alto": 0.4289,
-    "bajo": 0.1625,
-    "medio": 0.4086
+    "alto": 0.4185,
+    "bajo": 0.1773,
+    "medio": 0.4042
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -218,17 +221,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M09": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M09",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.5297,
+   "confidence": 0.5296,
    "probabilities": {
-    "alto": 0.2213,
-    "bajo": 0.2491,
-    "medio": 0.5297
+    "alto": 0.2291,
+    "bajo": 0.2412,
+    "medio": 0.5296
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -243,17 +246,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M10": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M10",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.4858,
+   "confidence": 0.4914,
    "probabilities": {
-    "alto": 0.2426,
-    "bajo": 0.2716,
-    "medio": 0.4858
+    "alto": 0.2366,
+    "bajo": 0.272,
+    "medio": 0.4914
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -268,17 +271,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M11": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M11",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "alto",
-   "confidence": 0.9351,
+   "confidence": 0.9334,
    "probabilities": {
-    "alto": 0.9351,
-    "bajo": 0.0206,
-    "medio": 0.0444
+    "alto": 0.9334,
+    "bajo": 0.0239,
+    "medio": 0.0427
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -293,17 +296,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M12": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M12",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "bajo",
-   "confidence": 0.6739,
+   "confidence": 0.677,
    "probabilities": {
-    "alto": 0.041,
-    "bajo": 0.6739,
-    "medio": 0.2851
+    "alto": 0.0389,
+    "bajo": 0.677,
+    "medio": 0.2841
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -318,17 +321,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M13": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M13",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.4641,
+   "confidence": 0.4715,
    "probabilities": {
-    "alto": 0.2385,
-    "bajo": 0.2974,
-    "medio": 0.4641
+    "alto": 0.2339,
+    "bajo": 0.2946,
+    "medio": 0.4715
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -343,17 +346,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M14": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M14",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "alto",
-   "confidence": 0.731,
+   "confidence": 0.7371,
    "probabilities": {
-    "alto": 0.731,
-    "bajo": 0.063,
-    "medio": 0.206
+    "alto": 0.7371,
+    "bajo": 0.0639,
+    "medio": 0.199
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -368,17 +371,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M15": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M15",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.5182,
+   "confidence": 0.5307,
    "probabilities": {
-    "alto": 0.1901,
-    "bajo": 0.2917,
-    "medio": 0.5182
+    "alto": 0.1795,
+    "bajo": 0.2898,
+    "medio": 0.5307
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -393,17 +396,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M16": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M16",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.6489,
+   "confidence": 0.6398,
    "probabilities": {
-    "alto": 0.1149,
-    "bajo": 0.2362,
-    "medio": 0.6489
+    "alto": 0.1155,
+    "bajo": 0.2447,
+    "medio": 0.6398
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -418,17 +421,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M17": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M17",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.4907,
+   "confidence": 0.5021,
    "probabilities": {
-    "alto": 0.3533,
-    "bajo": 0.156,
-    "medio": 0.4907
+    "alto": 0.3457,
+    "bajo": 0.1522,
+    "medio": 0.5021
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -443,17 +446,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M18": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M18",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "alto",
-   "confidence": 0.9019,
+   "confidence": 0.9018,
    "probabilities": {
-    "alto": 0.9019,
-    "bajo": 0.029,
-    "medio": 0.069
+    "alto": 0.9018,
+    "bajo": 0.0317,
+    "medio": 0.0664
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -468,17 +471,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M19": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M19",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.4666,
+   "confidence": 0.4729,
    "probabilities": {
-    "alto": 0.3556,
-    "bajo": 0.1778,
-    "medio": 0.4666
+    "alto": 0.3516,
+    "bajo": 0.1754,
+    "medio": 0.4729
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -493,17 +496,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M20": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M20",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "bajo",
-   "confidence": 0.5901,
+   "confidence": 0.5814,
    "probabilities": {
-    "alto": 0.047,
-    "bajo": 0.5901,
-    "medio": 0.3629
+    "alto": 0.0506,
+    "bajo": 0.5814,
+    "medio": 0.3681
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -518,17 +521,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M21": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M21",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.3994,
+   "confidence": 0.4018,
    "probabilities": {
-    "alto": 0.3687,
-    "bajo": 0.2319,
-    "medio": 0.3994
+    "alto": 0.3742,
+    "bajo": 0.224,
+    "medio": 0.4018
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -543,17 +546,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M22": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M22",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "bajo",
-   "confidence": 0.6768,
+   "confidence": 0.6747,
    "probabilities": {
-    "alto": 0.05,
-    "bajo": 0.6768,
-    "medio": 0.2733
+    "alto": 0.0489,
+    "bajo": 0.6747,
+    "medio": 0.2764
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -568,17 +571,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M23": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M23",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "alto",
-   "confidence": 0.5697,
+   "confidence": 0.5552,
    "probabilities": {
-    "alto": 0.5697,
-    "bajo": 0.1736,
-    "medio": 0.2566
+    "alto": 0.5552,
+    "bajo": 0.1928,
+    "medio": 0.252
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -593,7 +596,7 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M24": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M24",
    "source_month": "2025-11",
@@ -601,9 +604,9 @@
    "predicted_risk": "bajo",
    "confidence": 0.6834,
    "probabilities": {
-    "alto": 0.0287,
+    "alto": 0.031,
     "bajo": 0.6834,
-    "medio": 0.288
+    "medio": 0.2856
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -618,17 +621,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M25": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M25",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "bajo",
-   "confidence": 0.4707,
+   "confidence": 0.4647,
    "probabilities": {
-    "alto": 0.1301,
-    "bajo": 0.4707,
-    "medio": 0.3993
+    "alto": 0.1288,
+    "bajo": 0.4647,
+    "medio": 0.4064
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -643,17 +646,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M26": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M26",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.4651,
+   "confidence": 0.4607,
    "probabilities": {
-    "alto": 0.2239,
-    "bajo": 0.311,
-    "medio": 0.4651
+    "alto": 0.2324,
+    "bajo": 0.3069,
+    "medio": 0.4607
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -668,17 +671,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M27": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M27",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "alto",
-   "confidence": 0.9659,
+   "confidence": 0.9604,
    "probabilities": {
-    "alto": 0.9659,
-    "bajo": 0.0172,
-    "medio": 0.0169
+    "alto": 0.9604,
+    "bajo": 0.0179,
+    "medio": 0.0216
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -693,17 +696,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M28": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M28",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.5559,
+   "confidence": 0.5507,
    "probabilities": {
-    "alto": 0.2478,
-    "bajo": 0.1963,
-    "medio": 0.5559
+    "alto": 0.2533,
+    "bajo": 0.196,
+    "medio": 0.5507
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -718,17 +721,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M29": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M29",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.5204,
+   "confidence": 0.5144,
    "probabilities": {
-    "alto": 0.3223,
-    "bajo": 0.1573,
-    "medio": 0.5204
+    "alto": 0.3134,
+    "bajo": 0.1722,
+    "medio": 0.5144
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",
@@ -743,17 +746,17 @@
    "notice": "Resultado preliminar basado en la base reconstruida/sintética 2025."
   },
   "M30": {
-   "model": "Random Forest",
+   "model": "Random Forest — seleccionado frente a XGBoost",
    "scope": "Riesgo histórico mensual del siguiente periodo",
    "machine_id": "M30",
    "source_month": "2025-11",
    "target_month": "2025-12",
    "predicted_risk": "medio",
-   "confidence": 0.487,
+   "confidence": 0.4911,
    "probabilities": {
-    "alto": 0.2805,
-    "bajo": 0.2326,
-    "medio": 0.487
+    "alto": 0.2787,
+    "bajo": 0.2303,
+    "medio": 0.4911
    },
    "dominant_failure": "F03",
    "failure_mode": "Rotura de hilo",

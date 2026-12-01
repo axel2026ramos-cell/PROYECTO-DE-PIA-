@@ -481,6 +481,10 @@ document.querySelector('#app').innerHTML = `
           </label>
           <input id="visualImageInput" type="file" accept="image/jpeg,image/png" multiple>
 
+          <button class="button outline demo-queue-button" id="demoQueueButton" type="button">
+            Cargar imágenes de demostración
+          </button>
+
           <div class="api-status checking" id="yoloApiStatus">
             <span></span>
             <strong>Comprobando conexión con YOLOv8n...</strong>
@@ -532,8 +536,8 @@ document.querySelector('#app').innerHTML = `
           </div>
 
           <p class="visual-disclaimer">
-            Inferencia local con YOLOv8n preliminar. Clases implementadas:
-            D04, D06 y D09. D01 y D03 permanecen pendientes de nuevas muestras.
+            Inferencia local con YOLOv8n Dicapri V2 (línea base preliminar).
+            Clases implementadas: D01, D03, D04, D06 y D09.
           </p>
         </div>
       </div>
@@ -888,6 +892,7 @@ const elements = {
   visualBatchStatus: document.querySelector('#visualBatchStatus'),
   visualBatchProgress: document.querySelector('#visualBatchProgress'),
   visualBatchInterval: document.querySelector('#visualBatchInterval'),
+  demoQueueButton: document.querySelector('#demoQueueButton'),
   visualBatchStart: document.querySelector('#visualBatchStart'),
   visualBatchStop: document.querySelector('#visualBatchStop'),
   visualBatchOk: document.querySelector('#visualBatchOk'),
@@ -1998,17 +2003,17 @@ const visualDefectCatalog = {
   D01: {
     label: 'Raya vertical',
     failureId: 'F01',
-    action: 'Segregar la prenda y revisar el estado de las agujas'
+    action: 'Detener la máquina, segregar la prenda y revisar o cambiar la aguja'
   },
   D03: {
     label: 'Vacío o falta de tejido',
     failureId: 'F03',
-    action: 'Segregar la prenda y revisar alimentación y rotura de hilo'
+    action: 'Segregar la prenda y revisar la alimentación y posible rotura de hilo'
   },
   D04: {
     label: 'Defecto en el elástico',
     failureId: 'F09',
-    action: 'Segregar la prenda y revisar el disparador del elástico'
+    action: 'Segregar la prenda y revisar el disparador y la tensión del elástico'
   },
   D06: {
     label: 'Mancha de aceite',
@@ -2018,7 +2023,7 @@ const visualDefectCatalog = {
   D09: {
     label: 'Tejido incorrecto parcial',
     failureId: 'F07',
-    action: 'Segregar la prenda y verificar la tensión del hilo'
+    action: 'Segregar la prenda y verificar la tensión y alimentación del hilo'
   }
 }
 
@@ -2397,6 +2402,42 @@ function loadVisualFiles(droppedFiles) {
   if (rejected) {
     elements.visualBatchStatus.textContent +=
       ` · ${rejected} archivo(s) omitido(s) por formato`
+  }
+}
+
+let demoQueuePromise = null
+
+function fetchDemoQueue() {
+  demoQueuePromise ??= (async () => {
+    const base = import.meta.env.BASE_URL
+    const list = await fetch(`${base}data/demo_images.json`).then(response => {
+      if (!response.ok) throw new Error('No se pudo leer la cola de demostración')
+      return response.json()
+    })
+    return Promise.all(list.map(async item => {
+      const blob = await fetch(base + item.url).then(response => response.blob())
+      return new File([blob], item.filename.replace(/\.png$/i, '.jpg'), { type: 'image/jpeg' })
+    }))
+  })()
+  demoQueuePromise.catch(() => { demoQueuePromise = null })
+  return demoQueuePromise
+}
+
+async function loadDemoQueue() {
+  const button = elements.demoQueueButton
+  button.disabled = true
+  button.textContent = 'Cargando imágenes...'
+  try {
+    const files = await fetchDemoQueue()
+    if (!visualBatchRunning) loadVisualFiles(files)
+    return files.length
+  } catch (error) {
+    elements.visualResultStatus.textContent = 'Demostración no disponible'
+    elements.visualResultDetail.textContent = error.message
+    return 0
+  } finally {
+    button.disabled = false
+    button.textContent = 'Cargar imágenes de demostración'
   }
 }
 
@@ -2952,6 +2993,26 @@ async function runAutonomousCycle() {
     elements.autonomousCycles.textContent =
       `${autonomousCycleCount} ciclo${autonomousCycleCount === 1 ? '' : 's'}`
 
+    if (elements.autonomousYolo.checked && !visualImageFile && !visualBatchRunning) {
+      setAutonomousState('Cargando imágenes de demostración')
+      if (await loadDemoQueue()) {
+        elements.visualBatchProgress.textContent = `1 / ${visualBatchFiles.length}`
+      }
+    } else if (
+      elements.autonomousYolo.checked &&
+      visualBatchFiles.length > 1 &&
+      !visualBatchRunning &&
+      autonomousCycleCount > 1
+    ) {
+      visualBatchIndex = (visualBatchIndex + 1) % visualBatchFiles.length
+      displayVisualFile(visualBatchFiles[visualBatchIndex])
+      elements.visualBatchProgress.textContent =
+        `${visualBatchIndex + 1} / ${visualBatchFiles.length}`
+      try {
+        await elements.visualImage.decode()
+      } catch {}
+    }
+
     if (
       elements.autonomousYolo.checked &&
       visualImageFile &&
@@ -3016,6 +3077,7 @@ elements.applyScenarioButton.addEventListener('click', induceSelectedScenario)
 elements.exportButton.addEventListener('click', exportCsv)
 elements.clearHistoryButton.addEventListener('click', clearEventHistory)
 elements.visualImageInput.addEventListener('change', loadVisualImage)
+elements.demoQueueButton.addEventListener('click', loadDemoQueue)
 setupVisualDropZone()
 elements.visualConfidence.addEventListener('input', updateVisualConfidence)
 elements.visualAnalyzeButton.addEventListener('click', evaluateVisualImage)
