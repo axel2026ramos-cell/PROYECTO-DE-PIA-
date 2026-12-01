@@ -1,0 +1,7 @@
+Regla;Función en el prototipo;Ubicación (commit cddd62e);Equivalente en el script;Cómo se verifica
+Decisión integrada (24 casos);updateIntegratedDecision();src/main.js 3062–3188;decision_integrada();Prueba automática con Playwright
+Parada por 2 defectos seguidos;applyHybridDecision();src/main.js 4206 y 4227;Control.inspeccion();Inspección de código + secuencias S2, S3
+Validación de 2 medias conformes;applyHybridDecision();src/main.js 4092–4100 y 4209–4222;Control.tras_reparacion();Inspección de código + secuencias S6, S7
+Recurrencia 6 en 24 con ventana completa;registerRecurrenceInspection() y recurrence.js;"src/main.js 4269–4285; src/recurrence.js 6–20";Control.inspeccion();Inspección de código + secuencias S8, S9
+Parada inmediata por sensores (F03, F04/F10, F09);runAutonomousCycle();src/main.js 4483–4514;PARADA_SENSORES;Inspección de código
+Riesgo y NPR por máquina;/risk/{máquina} en api.py;backend/api.py 145–189;RIESGO_RF;Reproducido con el .joblib (M07–M12)

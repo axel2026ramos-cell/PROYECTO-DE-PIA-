@@ -1,0 +1,25 @@
+id;visual;riesgo;npr_rf;nivel_esperado;estado_esperado
+C01;Conforme;bajo;126;normal;Continuar operación
+C02;Conforme;bajo;392;preventive;Inspección por criticidad AMEF
+C03;Conforme;medio;126;preventive;Inspección preventiva
+C04;Conforme;medio;392;preventive;Inspección preventiva
+C05;Conforme;alto;126;warning;Intervención prioritaria
+C06;Conforme;alto;392;warning;Intervención prioritaria
+C07;D09;bajo;126;warning;Segregar prenda
+C08;D09;bajo;392;critical;Parada por criticidad AMEF
+C09;D09;medio;126;high;Segregar y ajustar
+C10;D09;medio;392;critical;Parada por criticidad AMEF
+C11;D09;alto;126;critical;Parada preventiva
+C12;D09;alto;392;critical;Parada preventiva
+C13;D04;bajo;126;critical;Parada por criticidad AMEF
+C14;D04;bajo;392;critical;Parada por criticidad AMEF
+C15;D04;medio;126;critical;Parada por criticidad AMEF
+C16;D04;medio;392;critical;Parada por criticidad AMEF
+C17;D04;alto;126;critical;Parada preventiva
+C18;D04;alto;392;critical;Parada preventiva
+C19;D01;bajo;126;critical;Parada por posible rotura de aguja
+C20;D01;bajo;392;critical;Parada por posible rotura de aguja
+C21;D01;medio;126;critical;Parada por posible rotura de aguja
+C22;D01;medio;392;critical;Parada por posible rotura de aguja
+C23;D01;alto;126;critical;Parada por posible rotura de aguja
+C24;D01;alto;392;critical;Parada por posible rotura de aguja

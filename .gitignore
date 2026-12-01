@@ -6,3 +6,9 @@ dist/
 *.cache
 backend/predicciones/
 backend/data/inspection_history.jsonl
+ml_comparison/.venv/
+pruebas_equivalencia/node_modules/
+pruebas_equivalencia/playwright-report/
+pruebas_equivalencia/test-results/
+pruebas_equivalencia/evidencia/
+salidas_v4/*.npz

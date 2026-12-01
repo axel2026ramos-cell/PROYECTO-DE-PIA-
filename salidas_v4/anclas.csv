@@ -1,0 +1,14 @@
+Parámetro,Valor,Fuente,Tipo de origen
+Ciclo por media (s),41.7,"Base v3.5, hoja 06 (M07–M12)",Generado mediante IA (F4)
+Tasa AS-IS típica,0.03205,"Base v3.5, hojas 06–07 (M07–M12)",Generado mediante IA (F4)
+Tasa por falla (eventos/h),"{""F01"": 0.0257, ""F02"": 0.0121, ""F03"": 0.1584, ""F04"": 0.0423, ""F05"": 0.0385, ""F06"": 0.0147, ""F07"": 0.0155, ""F08"": 0.0347, ""F09"": 0.012, ""F10"": 0.0237, ""F11"": 0.0109, ""F14"": 0.0004}","Base v3.5, hoja 08",Generado mediante IA (F4)
+Mezcla de defectos,"{""D01"": 0.1596, ""D02"": 0.0755, ""D03"": 0.2283, ""D04"": 0.122, ""D05"": 0.0461, ""D06"": 0.0999, ""D07"": 0.0315, ""D08"": 0.0921, ""D09"": 0.145}","Base v3.5, hoja 07",Generado mediante IA (F4)
+Fracción de defectos de fondo (D05+D06+D07),0.1775,"Base v3.5, hoja 07",Generado mediante IA (F4)
+Duración de reparación por falla (min),"{""F01"": 1.15, ""F02"": 5.5, ""F03"": 0.95, ""F04"": 2.0, ""F05"": 1.15, ""F06"": 1.5, ""F07"": 4.0, ""F08"": 0.5, ""F09"": 1.6, ""F10"": 16.0, ""F11"": 37.5, ""F14"": 600.0, ""F12"": NaN, ""F13"": NaN}","AMEF, hoja 05 (punto medio)",Información de planta (verbal)
+NPR por falla,"{""F01"": 392, ""F02"": 210, ""F03"": 126, ""F04"": 168, ""F05"": 392, ""F06"": 210, ""F07"": 210, ""F08"": 252, ""F09"": 360, ""F10"": 392, ""F11"": 320, ""F14"": 350, ""F12"": 210, ""F13"": 245}","AMEF, hoja 05",Información de planta (verbal)
+Falla con parada automática,F03,14_METODOLOGIA (operación reportada),Información de planta (verbal)
+Tiempo del operario para notar un defecto (min),60 (30 y 120 en borde),"Carvalho et al. (2026), Tabla 3",Publicado
+Retardo de respuesta a una alarma (min),2,"Carvalho et al. (2026), Tabla 1",Publicado
+Tiempo de inspección por falsa alarma (min),5,"Carvalho et al. (2026), Tabla 1",Publicado
+Eficacia del operario / jefe de planta,"0,55 / 0,83",Motor de V20.4,Supuesto sin fuente (se barre en E3)
+Ventana de recurrencia,6 defectos en 24 medias,recurrence.js de V20.4,Diseño del artefacto

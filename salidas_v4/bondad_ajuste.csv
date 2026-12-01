@@ -1,0 +1,4 @@
+prueba,n1,n2,estadistico,p_valor
+Tasa AS-IS: generador A vs B,50,50,0.12000000000000001,0.8692618870414056
+Eventos de falla por réplica: A vs B,50,50,0.15999999999999998,0.5486851446031328
+Tasa AS-IS simulada vs tasas máquina-mes de la base (M07–M12),50,72,0.26,0.029383602091958512

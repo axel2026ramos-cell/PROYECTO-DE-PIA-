@@ -1,6 +1,7 @@
 import './style.css'
 import Chart from 'chart.js/auto'
 import { apiFetch } from './localApi.js'
+import { initMachine3D } from './machine3d.js'
 
 document.querySelector('#app').innerHTML = `
   <div class="app-shell">
@@ -441,6 +442,31 @@ document.querySelector('#app').innerHTML = `
         </article>
       </div>
     </section>
+    <section class="machine3d-panel panel">
+      <div class="panel-heading">
+        <span>04·3D</span>
+        <div>
+          <h2>Banco experimental 3D</h2>
+          <p>Representación tridimensional referencial de la UNIPLET ANGE 12.2</p>
+        </div>
+      </div>
+
+      <div class="machine3d-wrapper">
+        <div class="machine3d-canvas" id="machine3dCanvas"></div>
+        <div class="machine3d-info">
+          <div class="machine3d-live" id="machine3dLive" data-state="idle">
+            <small>ESTADO</small>
+            <strong id="machine3dState">En espera</strong>
+          </div>
+          <p class="machine3d-hint">
+            Arrastra para girar la vista y usa la rueda del ratón para acercar.
+            Las luces cambian a verde, amarillo o rojo según el escenario, y los
+            hilos desaparecen cuando el sensor óptico pierde la señal.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="visual-inspection-panel panel">
       <div class="panel-heading">
         <span>05</span>
@@ -1341,7 +1367,7 @@ const chartThemes = {
   dark: { text: '#f5f5f5', ticks: '#a3a3a3', grid: 'rgba(255, 255, 255, 0.1)' }
 }
 
-function applyTheme(theme) {
+let applyTheme = function (theme) {
   const isDark = theme === 'dark'
   document.documentElement.dataset.theme = theme
 
@@ -1371,6 +1397,28 @@ document.querySelector('#themeToggle').addEventListener('click', () => {
 })
 
 applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+
+const machine3d = initMachine3D('#machine3dCanvas')
+if (machine3d) {
+  const originalApplyTheme = applyTheme
+  applyTheme = function (theme) {
+    originalApplyTheme(theme)
+    machine3d.setTheme(theme)
+  }
+  machine3d.setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+}
+
+function update3dFromState() {
+  if (!machine3d) return
+  machine3d.setRPM(values.speed)
+  machine3d.setProcessState({
+    running,
+    scenario: currentScenario,
+    threadPresent: values.threadPresent,
+    vibration: values.vibration
+  })
+}
+
 
 function updateCharts() {
   const timeLabel = elements.simulationTime.textContent
@@ -2835,6 +2883,7 @@ function startSimulation() {
     updateTimer()
     updateValues()
     updateCharts()
+    update3dFromState()
     updateAutonomousCountdown()
   }, 1000)
 
@@ -2851,6 +2900,7 @@ function pauseSimulation() {
   setSystemStatus('warning', 'Simulación pausada')
   elements.actionText.textContent = 'Simulación detenida temporalmente'
   updateMachineAnimation()
+  update3dFromState()
 }
 
 function resetSimulation() {

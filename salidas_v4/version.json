@@ -1,0 +1,10 @@
+{
+  "script": "v4_escenarios_dicapri.py",
+  "artefacto": "V20.4 commit cddd62e",
+  "base": "base_v35_copia.xlsx",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "semillas_evaluacion": "20261025+i (i=0..49)",
+  "semillas_calibracion": "20260000+i"
+}

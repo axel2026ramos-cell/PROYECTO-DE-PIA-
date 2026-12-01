@@ -1,0 +1,21 @@
+{
+  "features": [
+    "ID_Máquina", "ID_Producto_principal", "Días_operación", "Horas_programadas",
+    "Parada_programada_h", "Parada_operacional_h", "Parada_no_programada_h",
+    "Tiempo_operativo_h", "Cantidad_programada", "Producción_total",
+    "Rechazadas_total", "Aprobadas_total", "%_Defectuosas", "D01", "D02",
+    "D03", "D04", "D05", "D06", "D07", "D08", "D09",
+    "ID_Defecto_principal", "ID_Causa_principal", "F01", "F02", "F03", "F04",
+    "F05", "F06", "F07", "F08", "F09", "F10", "F11", "F14",
+    "Total_eventos", "Parada_NP_min", "ID_Falla_principal", "Paros_auto_hilo",
+    "Escalamientos", "actividades_mantenimiento", "actividades_correctivas",
+    "duracion_correctiva_min", "reincidencias", "mes_num", "criticidad_amef",
+    "eventos_por_1000_piezas", "parada_min_por_evento"
+  ],
+  "categorical_features": [
+    "ID_Máquina", "ID_Producto_principal", "ID_Defecto_principal",
+    "ID_Causa_principal", "ID_Falla_principal"
+  ],
+  "target": "riesgo_mes_siguiente",
+  "clases": ["bajo", "medio", "alto"]
+}

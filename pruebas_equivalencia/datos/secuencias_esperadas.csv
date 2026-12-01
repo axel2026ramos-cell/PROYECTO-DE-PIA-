@@ -1,0 +1,66 @@
+secuencia;paso;observacion;accion_esperada
+S1 D01 aislada (M07, riesgo bajo);1;D01;detener
+S2 defecto aislado y luego conforme (M07);1;D09;continuar
+S2 defecto aislado y luego conforme (M07);2;C;continuar
+S3 dos defectos seguidos (M07);1;D09;continuar
+S3 dos defectos seguidos (M07);2;D09;detener
+S4 defecto con riesgo alto (M08);1;D09;detener
+S5 D04 con NPR 360 (M07);1;D04;detener
+S6 validación fallida tras reparar (M07);1;D09;continuar
+S6 validación fallida tras reparar (M07);2;D09;detener
+S6 validación fallida tras reparar (M07);—;reparación;iniciar validación de 2 medias
+S6 validación fallida tras reparar (M07);3;D09;detener
+S7 validación superada y defecto aislado (M07);1;D09;continuar
+S7 validación superada y defecto aislado (M07);2;D09;detener
+S7 validación superada y defecto aislado (M07);—;reparación;iniciar validación de 2 medias
+S7 validación superada y defecto aislado (M07);3;C;continuar
+S7 validación superada y defecto aislado (M07);4;C;continuar
+S7 validación superada y defecto aislado (M07);5;D09;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);1;D09;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);2;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);3;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);4;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);5;D09;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);6;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);7;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);8;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);9;D09;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);10;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);11;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);12;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);13;D09;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);14;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);15;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);16;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);17;D09;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);18;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);19;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);20;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);21;D09;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);22;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);23;C;continuar
+S8 recurrencia 6 en 24 sin defectos seguidos (M07);24;C;detener
+S9 recurrencia 5 en 24 (M07);1;D09;continuar
+S9 recurrencia 5 en 24 (M07);2;C;continuar
+S9 recurrencia 5 en 24 (M07);3;C;continuar
+S9 recurrencia 5 en 24 (M07);4;C;continuar
+S9 recurrencia 5 en 24 (M07);5;D09;continuar
+S9 recurrencia 5 en 24 (M07);6;C;continuar
+S9 recurrencia 5 en 24 (M07);7;C;continuar
+S9 recurrencia 5 en 24 (M07);8;C;continuar
+S9 recurrencia 5 en 24 (M07);9;D09;continuar
+S9 recurrencia 5 en 24 (M07);10;C;continuar
+S9 recurrencia 5 en 24 (M07);11;C;continuar
+S9 recurrencia 5 en 24 (M07);12;C;continuar
+S9 recurrencia 5 en 24 (M07);13;D09;continuar
+S9 recurrencia 5 en 24 (M07);14;C;continuar
+S9 recurrencia 5 en 24 (M07);15;C;continuar
+S9 recurrencia 5 en 24 (M07);16;C;continuar
+S9 recurrencia 5 en 24 (M07);17;D09;continuar
+S9 recurrencia 5 en 24 (M07);18;C;continuar
+S9 recurrencia 5 en 24 (M07);19;C;continuar
+S9 recurrencia 5 en 24 (M07);20;C;continuar
+S9 recurrencia 5 en 24 (M07);21;C;continuar
+S9 recurrencia 5 en 24 (M07);22;C;continuar
+S9 recurrencia 5 en 24 (M07);23;C;continuar
+S9 recurrencia 5 en 24 (M07);24;C;continuar

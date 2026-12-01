@@ -3173,3 +3173,112 @@ th {
   font-size: 12px;
   font-weight: 800;
 }
+
+/* =====================================================
+   BANCO EXPERIMENTAL 3D (Three.js)
+===================================================== */
+
+.machine3d-panel {
+  margin-top: 18px;
+  padding: 19px;
+}
+
+.machine3d-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.machine3d-canvas {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid #1d3853;
+  border-radius: 16px;
+  background: #071524;
+}
+
+.machine3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.machine3d-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.machine3d-live {
+  padding: 14px;
+  border: 1px solid #23354d;
+  border-radius: 12px;
+  background: rgba(14, 28, 47, 0.88);
+}
+
+.machine3d-live small {
+  display: block;
+  margin-bottom: 6px;
+  color: #8394aa;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.machine3d-live strong {
+  font-size: 14px;
+}
+
+.machine3d-live[data-state="critical"] {
+  border-color: rgba(251, 113, 133, 0.75);
+}
+
+.machine3d-live[data-state="critical"] strong {
+  color: #fb7185;
+}
+
+.machine3d-live[data-state="warning"] {
+  border-color: rgba(251, 191, 36, 0.65);
+}
+
+.machine3d-live[data-state="warning"] strong {
+  color: #fbbf24;
+}
+
+.machine3d-live[data-state="running"] {
+  border-color: rgba(52, 211, 153, 0.6);
+}
+
+.machine3d-live[data-state="running"] strong {
+  color: #34d399;
+}
+
+.machine3d-hint {
+  margin: 0;
+  color: #8da4ba;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+:where(:root:not([data-theme="dark"])) .machine3d-live {
+  color: #172033;
+  border-color: #c8d5e3;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(29, 55, 83, 0.08);
+}
+
+:where(:root:not([data-theme="dark"])) .machine3d-live small,
+:where(:root:not([data-theme="dark"])) .machine3d-hint {
+  color: #52677d;
+}
+
+@media (max-width: 900px) {
+  .machine3d-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .machine3d-canvas {
+    min-height: 340px;
+  }
+}

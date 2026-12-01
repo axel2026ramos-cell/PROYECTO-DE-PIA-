@@ -1,0 +1,13 @@
+{
+  "name": "pruebas-equivalencia-prototipo",
+  "private": true,
+  "description": "Prueba de equivalencia entre el script V4 y la decisión integrada del Prototipo Digital Textil (no modifica el prototipo)",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "reporte": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}

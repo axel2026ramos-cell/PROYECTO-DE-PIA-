@@ -1,0 +1,7 @@
+escenario,alfa_objetivo,q,tasa_calibrada,alcanzable,t_op_min,mult_fallas,ef_operario,ef_jefe,ventana,tpr,fpr,ancla
+tipico,0.032051200548194915,0.10391998291015625,0.032049999999999995,True,60.0,1.0,0.55,0.83,6,,,Tasa M07–M12 de la base v3.5; tiempo del operario 60 min (Carvalho et al.)
+borde_bajo,0.019,0.12512969970703125,0.019000000000000003,True,30.0,1.0,0.55,0.83,5,,,"Tasa mínima por máquina (1,90 %); 30 min; ventana 5/24"
+borde_alto,0.0464,0.13709259033203125,0.0464,True,120.0,1.0,0.55,0.83,7,,,"Tasa máxima por máquina (4,64 %); 120 min; ventana 7/24"
+extremo,0.032051200548194915,0.10391998291015625,0.07063333333333334,,60.0,4.0,0.3,0.83,6,,,Incidentes ×4 (estrés crítico de V20.4); eficacia del operario 30 %; q del típico (sin recalibrar)
+patologico_ciego,0.032051200548194915,0.10391998291015625,,,60.0,1.0,0.55,0.83,6,0.0,0.0,API caída o detector ciego: debe volver a la práctica actual
+patologico_ruido,0.032051200548194915,0.10391998291015625,,,60.0,1.0,0.55,0.83,6,,0.5,Imágenes inválidas: 50 % de falsas alarmas; debe fallar de forma segura
