@@ -228,6 +228,19 @@ export async function apiFetch(url, options = {}) {
       const conf = Number(parsed.searchParams.get('conf') ?? 0.5)
       return await predict(options.body.get('file'), conf)
     }
+
+    if (path === '/demo/images') {
+      const list = await fetch(`${BASE}data/demo_images.json`).then(r => r.json())
+      return jsonResponse(200, list)
+    }
+
+    if (path.startsWith('/demo/image/')) {
+      const name = path.slice('/demo/image/'.length)
+      const r = await fetch(`${BASE}demo/${name}`)
+      if (!r.ok) return jsonResponse(404, { detail: 'Imagen de demostración no encontrada' })
+      const blob = await r.blob()
+      return { ok: true, status: 200, blob: async () => blob, json: async () => ({}), text: async () => '' }
+    }
   } catch (error) {
     return jsonResponse(500, { detail: error.message })
   }
