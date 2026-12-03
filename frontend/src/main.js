@@ -609,14 +609,15 @@ document.querySelector('#app').innerHTML = `
         <div class="visual-viewer">
           <div class="visual-preview" id="visualPreview">
             <div class="visual-placeholder" id="visualPlaceholder">
-              <strong>Cargar fotografía de una media</strong>
-              <span>Formatos admitidos: JPG, JPEG y PNG</span>
+              <strong>Arrastra aquí la fotografía o haz clic para buscarla</strong>
+              <span>JPG, JPEG y PNG · puedes soltar varias a la vez</span>
             </div>
             <img id="visualImage" alt="Media seleccionada para inspección">
             <div class="inspection-roi" id="inspectionRoi">
               <span>REGIÓN INSPECCIONABLE</span>
             </div>
             <div class="yolo-detection-layer" id="yoloDetectionLayer"></div>
+            <div class="visual-drop-hint" aria-hidden="true">Suelta la(s) fotografía(s) para cargarla(s)</div>
           </div>
 
           <p class="visual-scope-note">
@@ -1356,6 +1357,7 @@ const elements = {
     '#amefRecommendedAction'
   ),
   visualImageInput: document.querySelector('#visualImageInput'),
+  visualPreview: document.querySelector('#visualPreview'),
   visualImage: document.querySelector('#visualImage'),
   visualPlaceholder: document.querySelector('#visualPlaceholder'),
   inspectionRoi: document.querySelector('#inspectionRoi'),
@@ -3377,9 +3379,25 @@ function displayVisualFile(file) {
     'Pulsa Analizar con YOLOv8n para ejecutar la inferencia local.'
 }
 
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png']
+
 function loadVisualImage(event) {
-  const files = [...event.target.files]
-  if (!files.length) return
+  loadVisualFiles([...event.target.files])
+  event.target.value = ''
+}
+
+function loadVisualFiles(droppedFiles) {
+  const files = droppedFiles.filter(file => ACCEPTED_IMAGE_TYPES.includes(file.type))
+  const rejected = droppedFiles.length - files.length
+
+  if (!files.length) {
+    if (rejected) {
+      elements.visualResultStatus.textContent = 'Formato no admitido'
+      elements.visualResultDetail.textContent =
+        'Solo se pueden cargar fotografías JPG, JPEG o PNG.'
+    }
+    return
+  }
 
   stopVisualBatch('Lote preparado')
   currentExpectedClass = null
@@ -3396,8 +3414,53 @@ function loadVisualImage(event) {
   elements.visualBatchProgress.textContent = `0 / ${files.length}`
   elements.visualBatchStatus.textContent =
     files.length === 1 ? '1 fotografía preparada' : `${files.length} fotografías preparadas`
+  if (rejected) {
+    elements.visualBatchStatus.textContent +=
+      ` · ${rejected} archivo(s) omitido(s) por formato`
+  }
   elements.visualBatchStart.disabled = !yoloApiAvailable
   displayVisualFile(files[0])
+}
+
+function setupVisualDropZone() {
+  const zone = elements.visualPreview
+  if (!zone) return
+  let dragDepth = 0
+  const hasFiles = event => [...(event.dataTransfer?.types ?? [])].includes('Files')
+
+  zone.addEventListener('dragenter', event => {
+    if (!hasFiles(event)) return
+    event.preventDefault()
+    dragDepth += 1
+    zone.classList.add('drag-over')
+  })
+  zone.addEventListener('dragover', event => {
+    if (!hasFiles(event)) return
+    event.preventDefault()
+    event.dataTransfer.dropEffect = 'copy'
+  })
+  zone.addEventListener('dragleave', () => {
+    dragDepth = Math.max(0, dragDepth - 1)
+    if (!dragDepth) zone.classList.remove('drag-over')
+  })
+  zone.addEventListener('drop', event => {
+    event.preventDefault()
+    dragDepth = 0
+    zone.classList.remove('drag-over')
+    if (visualBatchRunning) return
+    loadVisualFiles([...event.dataTransfer.files])
+  })
+  zone.addEventListener('click', event => {
+    if (event.target.closest('.yolo-box')) return
+    if (!visualImageFile) elements.visualImageInput.click()
+  })
+
+  // Evita que el navegador abra la imagen si se suelta fuera del recuadro
+  for (const type of ['dragover', 'drop']) {
+    window.addEventListener(type, event => {
+      if (hasFiles(event) && !zone.contains(event.target)) event.preventDefault()
+    })
+  }
 }
 
 function stopVisualBatch(status = 'Lote pausado') {
@@ -4692,6 +4755,7 @@ elements.modelComparisonDialog.addEventListener('click', event => {
 })
 elements.clearHistoryButton.addEventListener('click', clearEventHistory)
 elements.visualImageInput.addEventListener('change', loadVisualImage)
+setupVisualDropZone()
 elements.visualConfidence.addEventListener('input', updateVisualConfidence)
 elements.visualAnalyzeButton.addEventListener('click', evaluateVisualImage)
 elements.visualBatchStart.addEventListener('click', startVisualBatch)
