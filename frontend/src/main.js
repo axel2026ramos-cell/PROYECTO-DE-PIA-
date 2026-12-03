@@ -940,12 +940,15 @@ document.querySelector('#app').innerHTML = `
       </div>
     </section>
     <section class="event-panel panel">
-      <div class="panel-heading">
+      <div class="panel-heading event-panel-heading">
         <span>09</span>
         <div>
           <h2>Registro de eventos</h2>
           <p>Historial de detecciones y actuaciones</p>
         </div>
+        <button class="button outline event-panel-clear" id="clearEventLogButton" type="button">
+          Limpiar registro
+        </button>
       </div>
 
       <div class="event-table-wrapper">
@@ -1304,6 +1307,7 @@ const elements = {
   exportButton: document.querySelector('#exportButton'),
   exportTraceButton: document.querySelector('#exportTraceButton'),
   clearHistoryButton: document.querySelector('#clearHistoryButton'),
+  clearEventLogButton: document.querySelector('#clearEventLogButton'),
   traceabilityTable: document.querySelector('#traceabilityTable'),
   traceCycleCount: document.querySelector('#traceCycleCount'),
   traceOkCount: document.querySelector('#traceOkCount'),
@@ -4720,6 +4724,24 @@ function clearEventHistory() {
   `
   renderStoredCycleTraces()
 }
+
+function clearEventLog() {
+  if (!eventRecords.length) {
+    window.alert('El registro de eventos ya está vacío.')
+    return
+  }
+  const confirmed = window.confirm('¿Eliminar el registro de eventos? La trazabilidad por ciclo y la recurrencia no se tocan.')
+  if (!confirmed) return
+  eventRecords = []
+  localStorage.removeItem(EVENT_STORAGE_KEY)
+  elements.eventTable.innerHTML = `
+    <tr class="empty-row">
+      <td colspan="8">Todavía no se han registrado eventos.</td>
+    </tr>
+  `
+}
+
+elements.clearEventLogButton.addEventListener('click', clearEventLog)
 
 elements.recurrenceDemo.addEventListener('click', runRecurrenceDemo)
 elements.recurrenceClear.addEventListener('click', () => {

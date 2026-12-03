@@ -4480,3 +4480,29 @@ th {
     transition: none;
   }
 }
+
+/* Encabezado del registro de eventos con botón a la derecha */
+.event-panel-heading {
+  align-items: center;
+  gap: 14px;
+}
+
+.event-panel-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-panel-clear {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 150px;
+  padding: 9px 14px;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .event-panel-clear {
+    width: 100%;
+    min-width: 0;
+  }
+}
