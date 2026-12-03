@@ -975,12 +975,15 @@ document.querySelector('#app').innerHTML = `
     </section>
 
     <section class="traceability-panel panel">
-      <div class="panel-heading">
+      <div class="panel-heading event-panel-heading">
         <span>10</span>
         <div>
           <h2>Trazabilidad integral por ciclo</h2>
           <p>Expediente de cada media: sensores, ML, YOLO, AMEF, intervención y decisión final</p>
         </div>
+        <button class="button outline event-panel-clear" id="clearTraceabilityButton" type="button">
+          Limpiar trazabilidad
+        </button>
       </div>
 
       <div class="traceability-summary">
@@ -1308,6 +1311,7 @@ const elements = {
   exportTraceButton: document.querySelector('#exportTraceButton'),
   clearHistoryButton: document.querySelector('#clearHistoryButton'),
   clearEventLogButton: document.querySelector('#clearEventLogButton'),
+  clearTraceabilityButton: document.querySelector('#clearTraceabilityButton'),
   traceabilityTable: document.querySelector('#traceabilityTable'),
   traceCycleCount: document.querySelector('#traceCycleCount'),
   traceOkCount: document.querySelector('#traceOkCount'),
@@ -4742,6 +4746,22 @@ function clearEventLog() {
 }
 
 elements.clearEventLogButton.addEventListener('click', clearEventLog)
+
+function clearTraceability() {
+  if (!cycleTraceRecords.length) {
+    window.alert('La trazabilidad por ciclo ya está vacía.')
+    return
+  }
+  const confirmed = window.confirm('¿Eliminar la trazabilidad por ciclo? El registro de eventos y la recurrencia no se tocan.')
+  if (!confirmed) return
+  cycleTraceRecords = []
+  activeCycleTrace = null
+  interventionCycleId = null
+  localStorage.removeItem(TRACE_STORAGE_KEY)
+  renderStoredCycleTraces()
+}
+
+elements.clearTraceabilityButton.addEventListener('click', clearTraceability)
 
 elements.recurrenceDemo.addEventListener('click', runRecurrenceDemo)
 elements.recurrenceClear.addEventListener('click', () => {
